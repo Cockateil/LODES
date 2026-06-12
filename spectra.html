@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interpreting the Mass Spectra — LODES/MSⁿ</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner">
+  <a class="brand" href="index.html"><span class="logo">L</span><span>LODES/MS<sup>n</sup><small>Glycan structure determination</small></span></a>
+  <nav class="nav-links">
+    <a href="index.html">Overview</a>
+    <a href="method.html">The Setting</a>
+    <a href="sequence.html">Choosing the Sequence</a>
+    <a href="spectra.html" class="active">Reading Spectra</a>
+    <a href="builder.html">Sequence Builder</a>
+  </nav>
+</div></header>
+
+<main>
+  <div class="eyebrow">Part 3</div>
+  <h1>Interpreting the Mass Spectra</h1>
+  <p class="lead">Every LODES read-out is one of four ion families. Once you can spot them and judge their relative
+    intensities, a CID spectrum reads like a sentence about one glycosidic bond. The spectra below are schematic
+    reconstructions of the ion positions and intensity trends reported by Ni et al.</p>
+
+  <section>
+    <h2>The four ion families</h2>
+    <div class="legend card">
+      <span class="sw"><span class="dot" style="background:#f0a35e"></span> Dehydration (−H₂O) — anomericity of the reducing-end sugar</span>
+      <span class="sw"><span class="dot" style="background:#36c6b0"></span> Cross-ring (retro-aldol) — reducing-end linkage</span>
+      <span class="sw"><span class="dot" style="background:#6ea8fe"></span> Glycosidic B/Y — anomericity of a glycosidic bond</span>
+      <span class="sw"><span class="dot" style="background:#7d8a99"></span> Precursor / non-diagnostic</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>① Dehydration intensity ⇒ α vs β at the reducing end</h2>
+    <p>Monosaccharide CID of <span class="mz">m/z 203</span>. The only difference between the anomers is the dehydration
+      peak at <span class="mz">m/z 185</span>: strong for α-glucose (<em>cis</em> O1/O2, easy H-transfer), weak for
+      β-glucose (<em>trans</em>). The cross-ring set (143/113/83) is correspondingly relatively larger in β.</p>
+    <div class="grid cols-2">
+      <figure><div id="sA"></div><figcaption><strong>α-Glucose</strong> · dehydration dominates.</figcaption></figure>
+      <figure><div id="sB"></div><figcaption><strong>β-Glucose</strong> · cross-ring relatively enhanced.</figcaption></figure>
+    </div>
+    <div class="callout"><span class="tag">Rule of thumb</span> The <em>ratio</em> of dehydration to cross-ring is the
+      signal — not the absolute height. It cleanly separates α from β for 1→3 and 1→4 reducing linkages; for 1→2 and
+      1→6 the dehydration channel is intrinsically weak, so anomericity is read elsewhere.</div>
+  </section>
+
+  <section>
+    <h2>② Cross-ring losses ⇒ the reducing-end linkage</h2>
+    <p>MS² of a trisaccharide <span class="mz">m/z 527</span> with a <strong>1→6</strong> reducing-end linkage. The
+      retro-aldol produces the full P ladder — <span class="mz">467 / 437 / 407</span> (losses of 60/90/120) — in a
+      characteristic ≈4:2:1 ratio. A lone 467 would mean 1→4; a lone 437, 1→3; a lone 407, 1→2.</p>
+    <figure><div id="sC"></div><figcaption>P-ion ladder diagnostic of a 1→6 reducing-end linkage, with the dehydration ion (509) and the released disaccharide (365).</figcaption></figure>
+  </section>
+
+  <section>
+    <h2>③ B/Y intensity ⇒ the glycosidic anomer</h2>
+    <p>CID of a cross-ring disaccharide product <span class="mz">m/z 305</span> (from a 1→4 vs 1→6 trisaccharide). The
+      glycosidic B/Y ions at <span class="mz">m/z 143 / 185</span> are strong when the donor’s O1/O2 are <em>cis</em>
+      (α) and weak when <em>trans</em> (β). The marker ion <span class="mz">m/z 287</span> appears only for the 1→4
+      product, separating it from 1→6.</p>
+    <div class="grid cols-2">
+      <figure><div id="sD"></div><figcaption><strong>α-1→4</strong> · strong B/Y (143/185) + diagnostic 287.</figcaption></figure>
+      <figure><div id="sE"></div><figcaption><strong>β-1→6</strong> · weak B/Y; no 287.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>④ The special case: 1→2 anomericity by generation efficiency</h2>
+    <p>For a 1→2 linkage the dehydration handle is gone, so anomericity is quantified kinetically. In the path
+      <span class="path">365 <span class="arrow">→</span> 245 <span class="arrow">→</span> 185</span>, the
+      <em>efficiency</em> of producing <span class="mz">m/z 185</span> from <span class="mz">m/z 245</span> at 20–35 %
+      normalized collision energy is higher for α (&gt; 0.015) than for β (≈ 0.007–0.01). It is a ratio, not a peak you
+      eyeball.</p>
+    <div class="callout blue"><span class="tag">Efficiency</span>
+      <span style="font-family:monospace">η = I<sub>NCE&gt;20%</sub>(185) ⁄ [ I<sub>NCE=0%</sub>(245) − I<sub>NCE&gt;20%</sub>(245) ]</span>
+      &nbsp;— compare against the database value to call α or β.</div>
+  </section>
+
+  <section>
+    <h2>Reading-order cheat-sheet</h2>
+    <ol class="steps">
+      <li><strong>Find the precursor and its −18.</strong> A strong dehydration peak hints α at the reducing end; a weak one hints β (for 1→3/1→4).</li>
+      <li><strong>Identify the P ladder.</strong> Which of −60/−90/−120 are present tells you the reducing-end linkage; all three (4:2:1) means 1→6. No ladder means a branched reducing sugar — look for Q ions instead.</li>
+      <li><strong>Isolate the released disaccharide (m/z 365)</strong> and match it to the database for linkage + anomericity of that bond.</li>
+      <li><strong>Resolve any hidden anomer</strong> with the targeted B/Y route (305/245) or the subtraction method.</li>
+      <li><strong>Sanity-check against the mechanism.</strong> Peaks that don’t fit the retro-aldol patterns are secondary dissociation — or a sign your peak contains more than one isomer.</li>
+    </ol>
+    <div class="cta-row"><a class="btn primary" href="builder.html">Build a glycan &amp; get its sequence →</a></div>
+  </section>
+</main>
+
+<footer><div class="fin">
+  Spectra are schematic reconstructions of the ion positions/intensity trends in Ni et al.,
+  <em>Comprehensive Glycoscience</em>, 2nd ed. (2020), Figs. 5, 8, 11, 15. Heights are illustrative, not quantitative.
+</div></footer>
+
+<script>
+/* lightweight bar-spectrum renderer */
+function drawSpectrum(id, opts){
+  var W=440,H=240, m={l:42,r:14,t:18,b:38}, pw=W-m.l-m.r, ph=H-m.t-m.b;
+  var xmax=opts.xmax, peaks=opts.peaks;
+  var COL={dehy:'#f0a35e',xring:'#36c6b0',gly:'#6ea8fe',prec:'#7d8a99'};
+  function X(mz){return m.l + (mz/xmax)*pw;}
+  function Y(i){return m.t + ph - (i/100)*ph;}
+  var s='<svg class="spectrum" viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">';
+  // axes
+  s+='<line x1="'+m.l+'" y1="'+(m.t+ph)+'" x2="'+(W-m.r)+'" y2="'+(m.t+ph)+'" stroke="#2b3543"/>';
+  s+='<line x1="'+m.l+'" y1="'+m.t+'" x2="'+m.l+'" y2="'+(m.t+ph)+'" stroke="#2b3543"/>';
+  // x ticks
+  for(var t=0;t<=xmax;t+=100){ if(t===0)continue; var x=X(t);
+    s+='<line x1="'+x+'" y1="'+(m.t+ph)+'" x2="'+x+'" y2="'+(m.t+ph+4)+'" stroke="#2b3543"/>';
+    s+='<text x="'+x+'" y="'+(m.t+ph+16)+'" text-anchor="middle" fill="#7d8a99" font-size="9" font-family="monospace">'+t+'</text>';
+  }
+  s+='<text x="'+(m.l+pw/2)+'" y="'+(H-4)+'" text-anchor="middle" fill="#aab6c4" font-size="10" font-family="sans-serif">m/z</text>';
+  s+='<text x="12" y="'+(m.t+ph/2)+'" text-anchor="middle" fill="#aab6c4" font-size="10" font-family="sans-serif" transform="rotate(-90 12 '+(m.t+ph/2)+')">rel. intensity</text>';
+  // bars
+  peaks.forEach(function(p){
+    var x=X(p.mz), y=Y(p.int), c=COL[p.type]||'#7d8a99';
+    s+='<line x1="'+x+'" y1="'+(m.t+ph)+'" x2="'+x+'" y2="'+y+'" stroke="'+c+'" stroke-width="3"/>';
+    s+='<text x="'+x+'" y="'+(y-5)+'" text-anchor="middle" fill="'+c+'" font-size="9.5" font-family="monospace">'+p.mz+'</text>';
+    if(p.tag) s+='<text x="'+x+'" y="'+(y-17)+'" text-anchor="middle" fill="'+c+'" font-size="8.5" font-family="sans-serif">'+p.tag+'</text>';
+  });
+  s+='</svg>';
+  document.getElementById(id).innerHTML=s;
+}
+drawSpectrum('sA',{xmax:230,peaks:[
+  {mz:83,int:14,type:'xring'},{mz:113,int:20,type:'xring'},{mz:143,int:34,type:'xring',tag:'cross-ring'},
+  {mz:185,int:100,type:'dehy',tag:'−H₂O'},{mz:203,int:8,type:'prec'}]});
+drawSpectrum('sB',{xmax:230,peaks:[
+  {mz:83,int:30,type:'xring'},{mz:113,int:42,type:'xring'},{mz:143,int:100,type:'xring',tag:'cross-ring'},
+  {mz:185,int:38,type:'dehy',tag:'−H₂O'},{mz:203,int:8,type:'prec'}]});
+drawSpectrum('sC',{xmax:560,peaks:[
+  {mz:365,int:30,type:'gly',tag:'disacc.'},{mz:407,int:26,type:'xring',tag:'−120'},
+  {mz:437,int:52,type:'xring',tag:'−90'},{mz:467,int:100,type:'xring',tag:'−60'},
+  {mz:509,int:40,type:'dehy',tag:'−H₂O'},{mz:527,int:10,type:'prec'}]});
+drawSpectrum('sD',{xmax:330,peaks:[
+  {mz:143,int:70,type:'gly',tag:'Y'},{mz:185,int:100,type:'gly',tag:'B'},
+  {mz:245,int:18,type:'xring'},{mz:287,int:30,type:'xring',tag:'1→4 marker'},{mz:305,int:22,type:'prec'}]});
+drawSpectrum('sE',{xmax:330,peaks:[
+  {mz:143,int:24,type:'gly',tag:'Y'},{mz:185,int:30,type:'gly',tag:'B'},
+  {mz:245,int:20,type:'xring'},{mz:305,int:100,type:'prec',tag:'precursor'}]});
+</script>
+</body>
+</html>

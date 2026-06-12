@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LODES/MSⁿ — Logically Derived Sequence Tandem MS for Glycans</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner">
+  <a class="brand" href="index.html"><span class="logo">L</span><span>LODES/MS<sup>n</sup><small>Glycan structure determination</small></span></a>
+  <nav class="nav-links">
+    <a href="index.html" class="active">Overview</a>
+    <a href="method.html">The Setting</a>
+    <a href="sequence.html">Choosing the Sequence</a>
+    <a href="spectra.html">Reading Spectra</a>
+    <a href="builder.html">Sequence Builder</a>
+  </nav>
+</div></header>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow">Logically Derived Sequence · Multistage Tandem MS</div>
+    <h1>Reading a glycan, one <span class="acro">logical</span> CID step at a time</h1>
+    <p class="lead">
+      <strong>LODES/MS<sup>n</sup></strong> determines the complete primary structure of small oligosaccharides —
+      <em>linkage positions, anomeric configurations</em>, and <em>monosaccharide identity</em> — using nothing but
+      sequential low-energy collision-induced dissociation (CID) in a commercial ion trap. Rather than guessing which
+      fragments to isolate, LODES <strong>derives the MS<sup>n</sup> sequence from the carbohydrate dissociation
+      mechanism</strong>, so every CID step is chosen to answer a specific structural question.
+    </p>
+    <div class="pill-row">
+      <span class="pill">Ion-trap CID · MS<sup>n</sup></span>
+      <span class="pill">Na⁺ / Li⁺ metal adducts</span>
+      <span class="pill">Linkage + anomericity + isomer ID</span>
+      <span class="pill">Real-time, HPLC-coupled</span>
+      <span class="pill">Sub-nanomole sensitivity</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn primary" href="builder.html">Build a glycan → get its MS<sup>n</sup> sequence →</a>
+      <a class="btn" href="sequence.html">How the sequence is chosen</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Why a "logically derived" sequence?</h2>
+    <p>
+      A single oligosaccharide composition hides an enormous number of isomers — there are <strong>3,240</strong>
+      possible hexose trisaccharides and <strong>139,968</strong> hexose tetrasaccharides. Accurate-mass MS gives only
+      the composition; ordinary CID gives sequence and some linkage information but cannot resolve anomeric
+      configuration or distinguish Glc/Gal/Man. Building a complete MS<sup>n</sup> library is hopeless: MS<sup>4</sup>
+      alone could generate <strong>111 spectra</strong> per precursor if every fragment were chased, and most of those
+      spectra look identical between isomers.
+    </p>
+    <div class="callout">
+      <span class="tag">The LODES idea</span> — Because carbohydrate dissociation follows known, mechanism-based rules,
+      you can predict <em>in advance</em> which handful of fragments actually discriminate between isomers. LODES is that
+      decision tree: at each MS<sup>n</sup> stage it names the single ion worth isolating next.
+    </div>
+  </section>
+
+  <section>
+    <h2>The four-step concept</h2>
+    <figure>
+      <svg class="spectrum" viewBox="0 0 920 230" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="ar" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#36c6b0"/>
+          </marker>
+        </defs>
+        <!-- step boxes -->
+        <g font-family="sans-serif">
+          <rect x="14"  y="70" width="190" height="92" rx="10" fill="#1b222c" stroke="#2b3543"/>
+          <rect x="244" y="70" width="190" height="92" rx="10" fill="#1b222c" stroke="#2b3543"/>
+          <rect x="474" y="70" width="190" height="92" rx="10" fill="#1b222c" stroke="#2b3543"/>
+          <rect x="704" y="70" width="200" height="92" rx="10" fill="#1b222c" stroke="#2b3543"/>
+
+          <text x="109" y="58" text-anchor="middle" fill="#36c6b0" font-size="13" font-weight="700">1 · Ionise</text>
+          <text x="109" y="100" text-anchor="middle" fill="#e6edf3" font-size="13">[M+Na]⁺ precursor</text>
+          <text x="109" y="122" text-anchor="middle" fill="#aab6c4" font-size="12">into the ion trap</text>
+          <text x="109" y="142" text-anchor="middle" fill="#f0a35e" font-size="12" font-family="monospace">m/z 527 / 689</text>
+
+          <text x="339" y="58" text-anchor="middle" fill="#36c6b0" font-size="13" font-weight="700">2 · Derive</text>
+          <text x="339" y="100" text-anchor="middle" fill="#e6edf3" font-size="13">LODES picks the</text>
+          <text x="339" y="120" text-anchor="middle" fill="#e6edf3" font-size="13">next ion to isolate</text>
+          <text x="339" y="142" text-anchor="middle" fill="#aab6c4" font-size="12">from the mechanism</text>
+
+          <text x="569" y="58" text-anchor="middle" fill="#36c6b0" font-size="13" font-weight="700">3 · Dissociate</text>
+          <text x="569" y="100" text-anchor="middle" fill="#e6edf3" font-size="13">CID → targeted</text>
+          <text x="569" y="120" text-anchor="middle" fill="#e6edf3" font-size="13">mono / disaccharides</text>
+          <text x="569" y="142" text-anchor="middle" fill="#aab6c4" font-size="12">repeat as MS³, MS⁴…</text>
+
+          <text x="804" y="58" text-anchor="middle" fill="#36c6b0" font-size="13" font-weight="700">4 · Match &amp; assemble</text>
+          <text x="804" y="100" text-anchor="middle" fill="#e6edf3" font-size="13">compare to the</text>
+          <text x="804" y="120" text-anchor="middle" fill="#e6edf3" font-size="13">CID database</text>
+          <text x="804" y="142" text-anchor="middle" fill="#aab6c4" font-size="12">→ full structure</text>
+
+          <line x1="206" y1="116" x2="242" y2="116" stroke="#36c6b0" stroke-width="2" marker-end="url(#ar)"/>
+          <line x1="436" y1="116" x2="472" y2="116" stroke="#36c6b0" stroke-width="2" marker-end="url(#ar)"/>
+          <line x1="666" y1="116" x2="702" y2="116" stroke="#36c6b0" stroke-width="2" marker-end="url(#ar)"/>
+          <path d="M569 162 q0 38 -230 38 q-230 0 -230 -36" fill="none" stroke="#6ea8fe" stroke-width="1.6" stroke-dasharray="5 5" marker-end="url(#ar)"/>
+          <text x="339" y="216" text-anchor="middle" fill="#6ea8fe" font-size="11">loop: each stage peels the reducing end and exposes the next disaccharide</text>
+        </g>
+      </svg>
+      <figcaption>The LODES/MS<sup>n</sup> workflow. A linear tetrahexose is successively dissociated into targeted disaccharides whose CID spectra are matched to a database, then reassembled (after Ni et al., Fig. 2).</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>What you can read off the spectra</h2>
+    <div class="grid cols-3">
+      <div class="card feature">
+        <div class="ic">🔗</div>
+        <h3>Linkage position</h3>
+        <p>Retro-aldol cross-ring cleavage at the reducing sugar loses 60, 90 or 120 Da — a direct fingerprint of a 1→4, 1→3 or 1→2 linkage (1→6 gives all three).</p>
+      </div>
+      <div class="card feature">
+        <div class="ic">🔄</div>
+        <h3>Anomeric configuration</h3>
+        <p>The branching ratio of dehydration and of B/Y glycosidic cleavage reports α vs β, because <em>cis</em> O1/O2 fragments far more readily than <em>trans</em>.</p>
+      </div>
+      <div class="card feature">
+        <div class="ic">🧬</div>
+        <h3>Monosaccharide identity</h3>
+        <p>With Li⁺ adducts, CID of the dehydration product (m/z 169) differs between Glc, Gal and Man — resolving stereochemistry that Na⁺ leaves ambiguous.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Start here</h2>
+    <div class="grid cols-2">
+      <a class="card feature" href="method.html" style="text-decoration:none">
+        <h3>① The Setting →</h3>
+        <p>The instrument, low-energy CID, metal adducts, HPLC coupling, and the reference database that make LODES work.</p>
+      </a>
+      <a class="card feature" href="sequence.html" style="text-decoration:none">
+        <h3>② Choosing the Tandem-MS Sequence →</h3>
+        <p>The dissociation rules and the tri-/tetrasaccharide decision trees that select each MS<sup>n</sup> step.</p>
+      </a>
+      <a class="card feature" href="spectra.html" style="text-decoration:none">
+        <h3>③ Interpreting the Mass Spectra →</h3>
+        <p>Annotated ion ladders and the intensity rules linking peaks to linkage and anomericity.</p>
+      </a>
+      <a class="card feature" href="builder.html" style="text-decoration:none">
+        <h3>④ Sequence Builder →</h3>
+        <p>Assemble a small glycan and watch LODES propose the exact MS<sup>n</sup> sequence needed to solve it.</p>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="fin">
+  Educational summary of <strong>Ni, Hsu, Liew, Huang &amp; Tsai</strong>, “Modern Mass Spectrometry Techniques for
+  Oligosaccharide Structure Determination: Logically Derived Sequence Tandem Mass Spectrometry…”,
+  <em>Comprehensive Glycoscience</em>, 2nd ed., Elsevier (2020). All m/z are nominal [M+Na]⁺ values.
+</div></footer>
+</body>
+</html>

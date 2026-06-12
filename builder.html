@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sequence Builder — LODES/MSⁿ</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner">
+  <a class="brand" href="index.html"><span class="logo">L</span><span>LODES/MS<sup>n</sup><small>Glycan structure determination</small></span></a>
+  <nav class="nav-links">
+    <a href="index.html">Overview</a>
+    <a href="method.html">The Setting</a>
+    <a href="sequence.html">Choosing the Sequence</a>
+    <a href="spectra.html">Reading Spectra</a>
+    <a href="builder.html" class="active">Sequence Builder</a>
+  </nav>
+</div></header>
+
+<main>
+  <div class="eyebrow">Part 4 · Interactive</div>
+  <h1>Glycan → MS<sup>n</sup> Sequence Builder</h1>
+  <p class="lead">Assemble a small hexose glycan (Glc / Man / Gal, sodium adduct), and LODES derives the
+    tandem-MS sequence needed to determine its full structure — the reducing-end linkage, every glycosidic bond, and
+    each anomeric configuration. Covers linear and branched tri- and tetrasaccharides.</p>
+
+  <div class="builder-grid">
+    <!-- ============ controls ============ -->
+    <div>
+      <div class="panel">
+        <h3>1 · Topology</h3>
+        <div class="field">
+          <label>Glycan template</label>
+          <select id="template"></select>
+        </div>
+        <div class="field">
+          <label>Quick presets (worked examples from the paper)</label>
+          <div class="preset-row" id="presets"></div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:16px">
+        <h3>2 · Monosaccharides</h3>
+        <div id="sugarControls"></div>
+      </div>
+
+      <div class="panel" style="margin-top:16px">
+        <h3>3 · Glycosidic bonds</h3>
+        <div id="bondControls"></div>
+        <p class="small muted" style="margin-bottom:0">Position = attachment site on the sugar toward the reducing end;
+          α/β = anomeric configuration of that bond.</p>
+      </div>
+
+      <div class="panel" style="margin-top:16px">
+        <h3>SNFG colours</h3>
+        <div class="legend">
+          <span class="sw"><span class="dot" style="background:#0072BC"></span> Glc</span>
+          <span class="sw"><span class="dot" style="background:#00A651"></span> Man</span>
+          <span class="sw"><span class="dot" style="background:#FFD400"></span> Gal</span>
+        </div>
+        <p class="small muted">Reducing end is drawn on the right.</p>
+      </div>
+    </div>
+
+    <!-- ============ results ============ -->
+    <div>
+      <div class="panel">
+        <div class="lab small muted" style="text-transform:uppercase;letter-spacing:.08em">Structure</div>
+        <div class="struct-name" id="structName">—</div>
+        <div class="small muted" id="precursorInfo" style="margin:6px 0 14px"></div>
+        <div id="warn"></div>
+        <div class="glycan-stage" id="glycanStage"></div>
+      </div>
+
+      <div class="panel" style="margin-top:16px">
+        <h3>Expected MS² fragments &amp; what they mean</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Ion</th><th>Family</th><th>Diagnostic meaning</th></tr></thead>
+            <tbody id="ms2Body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:16px">
+        <h3>Proposed LODES MS<sup>n</sup> sequence</h3>
+        <p class="small muted" id="seqSummary" style="margin-top:0"></p>
+        <div id="sequence"></div>
+        <div id="notes" class="small" style="color:var(--text-dim)"></div>
+      </div>
+
+      <div class="callout amber small" style="margin-top:16px">
+        <span class="tag">Scope &amp; fidelity</span> Sequences are generated from the LODES Na⁺ rules for hexose
+        tri- and tetrasaccharides (Ni et al., Figs. 15, 21, 24, 27, 29). Trisaccharide paths reproduce the paper’s
+        worked examples exactly; tetrasaccharide paths follow the same peel-and-match strategy, with exact
+        precursor-selection branches as published in the cited figures. m/z are nominal [M+Na]⁺.
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer><div class="fin">
+  Engine implements the LODES/MS<sup>n</sup> decision logic of Ni, Hsu, Liew, Huang &amp; Tsai,
+  <em>Comprehensive Glycoscience</em>, 2nd ed. (2020).
+</div></footer>
+
+<script src="assets/glycan.js"></script>
+<script src="assets/lodes.js"></script>
+<script src="assets/builder.js"></script>
+</body>
+</html>

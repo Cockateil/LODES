@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Setting — LODES/MSⁿ instrument & method</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner">
+  <a class="brand" href="index.html"><span class="logo">L</span><span>LODES/MS<sup>n</sup><small>Glycan structure determination</small></span></a>
+  <nav class="nav-links">
+    <a href="index.html">Overview</a>
+    <a href="method.html" class="active">The Setting</a>
+    <a href="sequence.html">Choosing the Sequence</a>
+    <a href="spectra.html">Reading Spectra</a>
+    <a href="builder.html">Sequence Builder</a>
+  </nav>
+</div></header>
+
+<main>
+  <div class="eyebrow">Part 1</div>
+  <h1>The Setting</h1>
+  <p class="lead">LODES is not a new instrument — it is a disciplined way of driving an ordinary ion-trap mass
+    spectrometer. Everything below is what has to be true for the logically derived sequence to give clean,
+    interpretable spectra.</p>
+
+  <section>
+    <h2>1 · The instrument: a low-energy CID ion trap</h2>
+    <p>
+      LODES runs on a commercial multistage tandem (MS<sup>n</sup>) instrument. The original work used a
+      <strong>Thermo LTQ XL linear ion trap</strong>, but any trap with genuine MS<sup>n</sup> isolation/excitation
+      will do. The defining capability is the cycle the trap can repeat indefinitely:
+    </p>
+    <ol class="steps">
+      <li><strong>Ionise &amp; inject</strong> — the sample is ionised and ions are transmitted into the trap. A full
+        scan gives MS<sup>1</sup> (composition only).</li>
+      <li><strong>Isolate</strong> — ions of one m/z are kept; all others are ejected from the trap.</li>
+      <li><strong>Resonance-excite → CID</strong> — the isolated precursor is excited and undergoes many gentle
+        collisions with He buffer gas. Product ions are <em>not</em> excited, so they are stabilised in place.</li>
+      <li><strong>Scan or recurse</strong> — read the products (MS<sup>2</sup>), <em>or</em> isolate one product and
+        repeat to reach MS<sup>3</sup>, MS<sup>4</sup>, … until the ion count is too low to continue.</li>
+    </ol>
+    <div class="callout blue">
+      <span class="tag">Why low-energy CID matters</span> — Translation-to-vibration energy transfer in the trap is
+      very inefficient. The precursor accumulates internal energy slowly over many collisions and therefore
+      dissociates <strong>through the lowest-barrier channels first</strong>. LODES is built entirely on those
+      low-barrier, mechanism-defined channels — which is why the spectra are reproducible enough to be turned into a
+      decision tree.
+    </div>
+    <div class="callout amber">
+      <span class="tag">Secondary dissociation</span> — Product-ion stabilisation (vibration-to-rotation/translation
+      transfer) is also inefficient, so low-heat-of-reaction channels can fragment a second time. These secondary
+      ions are usually weak and, crucially, <strong>do not follow the retro-aldol fragmentation patterns</strong>,
+      which is how they are told apart from genuine primary fragments.
+    </div>
+  </section>
+
+  <section>
+    <h2>2 · The charge carrier: sodium or lithium adducts</h2>
+    <p>The analyte is detected as a <strong>metal adduct</strong>, not a protonated ion. The choice of metal sets what
+      the method can resolve, because the dissociation mechanism differs between the two:</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Adduct</th><th>Key property</th><th>What it resolves</th><th>Caveat</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Na⁺</strong> <span class="muted">(this site’s builder)</span></td>
+            <td>Desodiation acts as a <em>discriminator</em>: it out-competes any dissociation whose barrier is above
+              the desodiation energy. Dehydration &amp; cross-ring cleavage are thus confined to the
+              <strong>reducing-end</strong> sugar.</td>
+            <td>Linkage positions and anomeric configurations, when the hexose stereochemistry is already known.</td>
+            <td>Cannot, by itself, distinguish Glc / Gal / Man.</td>
+          </tr>
+          <tr>
+            <td><strong>Li⁺</strong></td>
+            <td>Lithium elimination needs <em>more</em> energy than the dissociation barriers, so it does not suppress
+              fragmentation away from the reducing end. Dehydration occurs at non-reducing sugars too.</td>
+            <td>Also identifies monosaccharide stereochemistry (Glc/Gal/Man) via CID of the m/z 169 dehydration
+              product.</td>
+            <td>The reducing end must first be made distinct — e.g. <strong>¹⁸O-labelled</strong> by drying and
+              redissolving in H₂¹⁸O — and the LODES tree is more complex.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Because Na⁺ naturally distinguishes the reducing from the non-reducing end, the first CID
+      step of every sodium-adduct LODES sequence starts with dehydration or cross-ring cleavage at the reducing
+      sugar — the anchor for everything that follows.</p>
+  </section>
+
+  <section>
+    <h2>3 · Separation: HPLC, isomer by isomer</h2>
+    <p>
+      LODES interprets spectra <strong>one isomer at a time</strong>. A mixture of co-eluting isomers produces summed
+      spectra that no longer obey the mechanism-based patterns — which is itself a useful flag that more than one
+      isomer is present. In practice the oligosaccharides are separated on a <strong>porous graphitic carbon
+      (Hypercarb)</strong> column, which can even resolve the two naturally co-existing α/β anomers of the reducing
+      sugar into separate peaks.
+    </p>
+    <div class="callout">
+      <span class="tag">Real-time, online</span> — Sensitivity is high enough that <strong>all</strong> the CID
+      spectra needed to solve a small oligosaccharide — plus cross-checks — can be acquired in the ≈20 s a peak takes
+      to elute, from a single injection. Larger or poorly separated species may need a few repeat injections to build
+      signal-to-noise.
+    </div>
+  </section>
+
+  <section>
+    <h2>4 · The reference: a monosaccharide &amp; disaccharide CID database</h2>
+    <p>
+      LODES deliberately fragments an oligosaccharide down to <strong>targeted disaccharides and
+      monosaccharides</strong>, then identifies those small fragments by comparison to a curated library of CID
+      spectra acquired from HPLC-purified standards (e.g. Fig. 6 for glucose disaccharides, Fig. 22 for mannose). The
+      hard structural problem is reduced to spectrum matching at the di-/monosaccharide level, and the full structure
+      is reassembled from the pieces.
+    </p>
+    <div class="callout amber">
+      <span class="tag">Practical note</span> — Because absolute and even relative ion intensities depend on the
+      instrument model and on how "collision energy" is defined, users on a different machine should re-acquire part of
+      the mono-/disaccharide database and confirm intensities match before trusting the tree. On the original
+      instrument, spectra were stable across 25–100 % normalized collision energy.
+    </div>
+  </section>
+
+  <section>
+    <h2>Requirements at a glance</h2>
+    <div class="grid cols-2">
+      <div class="card"><h4>Instrument</h4><p class="small">Ion trap with true MS<sup>n</sup> isolation &amp; resonance-excitation CID; low-energy (slow-heating) regime.</p></div>
+      <div class="card"><h4>Ionisation</h4><p class="small">ESI (or MALDI) producing Na⁺ or Li⁺ adducts; reducing end labelled (¹⁸O / tag) for Li⁺ when needed.</p></div>
+      <div class="card"><h4>Separation</h4><p class="small">Porous graphitic carbon HPLC online with MS; one isomer (ideally one anomer) per peak.</p></div>
+      <div class="card"><h4>Reference data</h4><p class="small">Validated mono-/disaccharide CID database for the relevant sugars; instrument-matched intensities.</p></div>
+    </div>
+    <div class="cta-row">
+      <a class="btn primary" href="sequence.html">Next: choosing the MS<sup>n</sup> sequence →</a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="fin">
+  Educational summary of Ni, Hsu, Liew, Huang &amp; Tsai, <em>Comprehensive Glycoscience</em>, 2nd ed. (2020).
+  All m/z are nominal [M+Na]⁺ values.
+</div></footer>
+</body>
+</html>

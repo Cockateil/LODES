@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choosing the Tandem-MS Sequence — LODES/MSⁿ</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner">
+  <a class="brand" href="index.html"><span class="logo">L</span><span>LODES/MS<sup>n</sup><small>Glycan structure determination</small></span></a>
+  <nav class="nav-links">
+    <a href="index.html">Overview</a>
+    <a href="method.html">The Setting</a>
+    <a href="sequence.html" class="active">Choosing the Sequence</a>
+    <a href="spectra.html">Reading Spectra</a>
+    <a href="builder.html">Sequence Builder</a>
+  </nav>
+</div></header>
+
+<main>
+  <div class="eyebrow">Part 2</div>
+  <h1>Choosing the Tandem-MS Sequence</h1>
+  <p class="lead">The "logically derived" in LODES means the MS<sup>n</sup> path is not searched empirically — it is
+    read off the dissociation mechanism. This page gives the four mechanistic rules, the diagnostic m/z ladders they
+    produce, and the decision trees that turn them into a concrete sequence of CID steps.</p>
+
+  <section>
+    <h2>The four mechanistic principles (Na⁺)</h2>
+    <div class="grid cols-2">
+      <div class="card"><h4>① Reducing-end selectivity</h4>
+        <p class="small">Dehydration and cross-ring dissociation occur almost exclusively at the
+          <strong>reducing-end</strong> sugar, because only its O1–H is available and desodiation suppresses the
+          higher-barrier channels elsewhere. This anchors the whole sequence: the reducing end is always the part you
+          are currently reading.</p></div>
+      <div class="card"><h4>② Cross-ring → linkage</h4>
+        <p class="small">Cross-ring cleavage proceeds by a <strong>retro-aldol</strong> reaction whose neutral loss
+          depends on where the next sugar is attached. The loss (60 / 90 / 120 Da) is a direct fingerprint of the
+          reducing-end linkage position.</p></div>
+      <div class="card"><h4>③ Dehydration intensity → reducing-end anomer</h4>
+        <p class="small">The primary dehydration needs an H atom transfer from O2 to O1, which is easy when O1/O2 are
+          <em>cis</em> (α) and hard when <em>trans</em> (β). So a strong dehydration peak ⇒ α; weak ⇒ β — for 1→3 and
+          1→4 reducing linkages.</p></div>
+      <div class="card"><h4>④ B/Y intensity → glycosidic anomer</h4>
+        <p class="small">Glycosidic cleavage (B/Y ions) is easy when O1/O2 of the sugar on the non-reducing side of the
+          bond are <em>cis</em> (α) and hard when <em>trans</em> (β). The relative B/Y intensity therefore reports the
+          anomeric configuration of each glycosidic bond.</p></div>
+    </div>
+    <div class="callout">
+      <span class="tag">Put together</span> — principle ① tells you <em>where</em> you are, ② gives the
+      <strong>linkage</strong>, ③ and ④ give the <strong>anomeric configurations</strong>. Each MS<sup>n</sup> step is
+      chosen to trigger exactly one of these read-outs on exactly one bond.
+    </div>
+  </section>
+
+  <section>
+    <h2>The diagnostic m/z ladders</h2>
+    <p>Hexose sodium adducts follow a simple arithmetic. Each additional hexose residue adds 162 Da; every species is
+      <span class="mz">[M+Na]⁺ = 162·n + 41</span>.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Species</th><th>[M+Na]⁺</th><th>−H₂O (dehydration)</th><th>Cross-ring losses (−60 / −90 / −120)</th></tr></thead>
+        <tbody>
+          <tr><td>Monosaccharide</td><td class="mzcell">203</td><td class="mzcell">185</td><td class="mzcell">143 / 113 / 83</td></tr>
+          <tr><td>Disaccharide</td><td class="mzcell">365</td><td class="mzcell">347</td><td class="mzcell">305 / 275 / 245</td></tr>
+          <tr><td>Trisaccharide</td><td class="mzcell">527</td><td class="mzcell">509</td><td class="mzcell">467 / 437 / 407 &nbsp;<span class="muted">(= P ions)</span></td></tr>
+          <tr><td>Tetrasaccharide</td><td class="mzcell">689</td><td class="mzcell">671</td><td class="mzcell">629 / 599 / 569 &nbsp;<span class="muted">(= P ions)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Reducing-end linkage from the cross-ring (retro-aldol) loss</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Reducing-end linkage</th><th>Neutral loss</th><th>P ion (trisaccharide)</th><th>P ion (tetrasaccharide)</th></tr></thead>
+        <tbody>
+          <tr><td>1→2</td><td>120 Da</td><td class="mzcell">407</td><td class="mzcell">569</td></tr>
+          <tr><td>1→3</td><td>90 Da</td><td class="mzcell">437</td><td class="mzcell">599</td></tr>
+          <tr><td>1→4</td><td>60 Da</td><td class="mzcell">467</td><td class="mzcell">629</td></tr>
+          <tr><td>1→6</td><td>60 + 90 + 120 Da</td><td class="mzcell">467 / 437 / 407 &nbsp;<span class="muted">≈ 4:2:1</span></td><td class="mzcell">629 / 599 / 569</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">"P" fragments come from cross-ring cleavage of a reducing sugar bearing a <em>single</em>
+      glycosidic bond. A reducing sugar with <em>two</em> bonds (branched) instead gives "Q" fragments and the P ladder
+      disappears — which is exactly how branching is detected.</p>
+  </section>
+
+  <section>
+    <h2>Trisaccharide decision tree (Na⁺)</h2>
+    <p>The smallest case shows the whole logic. Read the <strong>MS²</strong> spectrum of <span class="mz">m/z 527</span>
+      first, then follow the branch.</p>
+
+    <h3>Step A — linear or branched?</h3>
+    <ul>
+      <li><strong>m/z 437 and/or 407 present</strong> → linear (loss of 90/120 needs a singly-substituted reducing sugar).</li>
+      <li><strong>Only m/z 467</strong> → linear 1→4 <em>or</em> branched (1→4, 1→6). Resolve with
+        <span class="path">527 <span class="arrow">→</span> 467</span>: m/z 347/365 appear only for the linear isomer.</li>
+      <li><strong>No P ions at all</strong> → branched at the reducing end (read the Q ions: 305/245 → contains 1→2;
+        275 → (1→3, 1→6); none → (1→2,1→3) or (1→3,1→4), distinguished inside the 527→365 CID).</li>
+    </ul>
+
+    <h3>Step B — linear: linkage at the reducing end</h3>
+    <p>Directly from the P-ion pattern in MS² (table above): only 467 ⇒ 1→4; only 437 ⇒ 1→3; only 407 ⇒ 1→2;
+      467/437/407 in 4:2:1 ⇒ 1→6.</p>
+
+    <h3>Step C — linear: the non-reducing disaccharide (sugars 2–3)</h3>
+    <p>Peel the reducing sugar and read what remains:
+      <span class="path">527 <span class="arrow">→</span> 509 <span class="arrow">→</span> 365 <span class="arrow">→</span> fragments</span>
+      (MS⁴). Matching this m/z 365 spectrum to the disaccharide database gives the 2–3 linkage and its anomeric
+      configuration(s).</p>
+    <div class="callout blue">
+      <span class="tag">Free bonus</span> — if the 2–3 linkage is <strong>1→3 or 1→4</strong>, that single disaccharide
+      CID fixes <em>both</em> anomeric configurations at once (including the reducing-end bond, because sugar 2’s
+      anomericity equals the reducing-end glycosidic anomer). The structure is then complete.
+    </div>
+
+    <h3>Step D — linear: the reducing-end glycosidic anomer (only if 2–3 is 1→2 or 1→6)</h3>
+    <p>A 1→2 or 1→6 disaccharide hides the reducing-sugar anomer, so one extra CID is needed, chosen by the
+      reducing-end linkage found in Step B:</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Reducing-end linkage</th><th>Extra CID</th><th>Read-out</th></tr></thead>
+        <tbody>
+          <tr><td>1→4 or 1→6</td><td class="mzcell">527 → 467 → 305</td><td>B/Y intensities (Fig. 8)</td></tr>
+          <tr><td>1→2</td><td class="mzcell">527 → 407 → 245</td><td>efficiency of m/z 185 from 245 (Fig. 11)</td></tr>
+          <tr><td>1→3</td><td class="mzcell">527 → 365 + subtraction</td><td>subtraction method (below)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Step E — branched trisaccharides</h3>
+    <p>When the reducing sugar carries two bonds, the Q-ion pattern names the linkage pair, then the anomers are read
+      from CID of the cross-ring products (305/245) and the 527→365 spectrum via subtraction. The
+      <a href="builder.html">Sequence Builder</a> generates the exact path for each of the six possible pairs.</p>
+  </section>
+
+  <section>
+    <h2>The subtraction method</h2>
+    <div class="callout amber">
+      <span class="tag">When a fragment is a mixture</span> — Some m/z 365 fragments contain <em>two</em> different
+      constituent disaccharides (e.g. the reducing-end and non-reducing disaccharides of a 1→3-linked trisaccharide).
+      Their CID spectrum is the <strong>sum</strong> of the two. If one disaccharide is already known, subtract its
+      database spectrum from the mixture; the residual matches the unknown. This recovers the last anomeric
+      configuration without an extra fragmentation stage and is used throughout LODES.
+    </div>
+  </section>
+
+  <section>
+    <h2>Tetrasaccharides: four topological types</h2>
+    <p>The same logic scales up with one extra bond to assign. Classification (from the MS² P/Q ions of
+      <span class="mz">m/z 689</span>) comes first, then each type is solved by peeling the reducing end and reading the
+      exposed disaccharides.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Type</th><th>Topology</th><th>MS² signature</th></tr></thead>
+        <tbody>
+          <tr><td><strong>I</strong></td><td>Linear (4–3–2–1)</td><td>P ladder present (group A); linear markers in the peeled trisaccharide CID.</td></tr>
+          <tr><td><strong>II</strong></td><td>Branch at the <em>non</em>-reducing end (on sugar 2)</td><td>P ladder present (group A); peeled trisaccharide has no P ladder + strong Q.</td></tr>
+          <tr><td><strong>III</strong></td><td>One branch at the reducing end (mono + disaccharide arms)</td><td>No P ladder; Q present (group B); m/z 365/347 appear (a disaccharide arm exists).</td></tr>
+          <tr><td><strong>IV</strong></td><td>Two branches at the reducing end (three single-sugar arms)</td><td>No P ladder; Q weak; no m/z 365/347 (no disaccharide arm).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Group A = no branch at the reducing end (types I, II); group B = branched at the reducing end
+      (types III, IV). Interior disaccharides are read with the subtraction method, exactly as in the trisaccharide
+      case.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="builder.html">See it on a real glycan in the Builder →</a>
+      <a class="btn" href="spectra.html">Next: interpreting the spectra →</a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="fin">
+  Decision logic after Ni et al., <em>Comprehensive Glycoscience</em>, 2nd ed. (2020), Figs. 15, 21, 24, 27, 29.
+  All m/z are nominal [M+Na]⁺ values.
+</div></footer>
+</body>
+</html>
